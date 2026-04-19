@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkCycle AI — Social Enterprise Proposal 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:    #0d2b1a;
+    --forest-mid:#1a4a2e;
+    --green:     #1f6b40;
+    --green-light:#2e8b57;
+    --mint:      #7ecda0;
+    --cream:     #f7f4ee;
+    --warm:      #ede8de;
+    --card:      #fafaf7;
+    --ink:       #111714;
+    --ink-mid:   #2d4036;
+    --ink-soft:  #5c7a68;
+    --ink-faint: #8aaa95;
+    --amber:     #c47c1a;
+    --amber-l:   #fdeec9;
+    --coral:     #b84332;
+    --coral-l:   #fae0dc;
+    --blue:      #1a4a7a;
+    --blue-l:    #dceaf7;
+    --purple:    #4a2a7a;
+    --purple-l:  #e8dffa;
+    --rule:      rgba(15,40,25,0.10);
+    --shadow:    0 2px 16px rgba(13,43,26,0.08);
+    --shadow-lg: 0 8px 40px rgba(13,43,26,0.14);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  .toc-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-nav::-webkit-scrollbar { display:none; }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+    padding: 14px 24px 14px 0;
+    border-right: 1px solid var(--rule);
+    margin-right: 20px;
+    letter-spacing: 0.01em;
+  }
+  .nav-logo em { font-style: italic; }
+
+  .toc-nav a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 18px 14px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-nav a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background: var(--forest);
+    color: var(--cream);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cover-bg-orb.o1 {
+    width: 700px; height: 700px;
+    top: -200px; right: -160px;
+    background: radial-gradient(circle, rgba(46,139,87,0.22) 0%, transparent 70%);
+  }
+  .cover-bg-orb.o2 {
+    width: 400px; height: 400px;
+    bottom: -100px; left: -80px;
+    background: radial-gradient(circle, rgba(126,205,160,0.12) 0%, transparent 70%);
+  }
+  .cover-bg-orb.o3 {
+    width: 200px; height: 200px;
+    top: 60%; left: 40%;
+    background: radial-gradient(circle, rgba(196,124,26,0.10) 0%, transparent 70%);
+  }
+
+  /* subtle grid texture */
+  .cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events:none;
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 90px 60px;
+    max-width: 960px;
+  }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .cover-eyebrow-line {
+    width: 32px; height: 1px;
+    background: var(--mint);
+    opacity: 0.7;
+  }
+  .cover-eyebrow span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mint);
+    opacity: 0.85;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 9vw, 112px);
+    line-height: 0.92;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: var(--mint);
+  }
+  .cover-ai-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: rgba(247,244,238,0.4);
+    letter-spacing: 0.05em;
+    margin-bottom: 40px;
+    margin-top: 10px;
+  }
+
+  .cover-tagline {
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 400;
+    color: rgba(247,244,238,0.65);
+    max-width: 580px;
+    line-height: 1.65;
+    margin-bottom: 64px;
+  }
+
+  .cover-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid rgba(247,244,238,0.1);
+    padding-top: 32px;
+  }
+  .cover-meta-item {
+    padding: 0 36px 0 0;
+    margin-right: 36px;
+    border-right: 1px solid rgba(247,244,238,0.1);
+  }
+  .cover-meta-item:last-child { border-right: none; }
+  .cover-meta-item label {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.35);
+    margin-bottom: 5px;
+  }
+  .cover-meta-item span {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(247,244,238,0.82);
+  }
+
+  .cover-footer-bar {
+    position: relative;
+    z-index: 2;
+    padding: 24px 90px;
+    border-top: 1px solid rgba(247,244,238,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .sdg-cluster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sdg-cluster-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.3);
+    margin-right: 4px;
+  }
+  .sdg-dot {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid rgba(247,244,238,0.18);
+    color: rgba(247,244,238,0.6);
+    background: rgba(247,244,238,0.06);
+    letter-spacing: 0.04em;
+  }
+
+  .cover-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(247,244,238,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── PAGE LAYOUT ─── */
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 80px 44px;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 24px;
+    align-items: start;
+    margin-bottom: 44px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .section-num-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1;
+    font-weight: 900;
+    color: rgba(31,107,64,0.18);
+  }
+  .section-num-line {
+    width: 1px;
+    height: 28px;
+    background: var(--rule);
+  }
+
+  .section-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--green);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 72px 0;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  p { margin-bottom: 18px; color: var(--ink-mid); line-height: 1.8; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); font-weight: 700; }
+
+  /* ─── HERO STAT ─── */
+  .hero-stat-band {
+    background: var(--forest);
+    border-radius: 16px;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin: 36px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stat-band::before {
+    content:'';
+    position:absolute;
+    top:-60px; right:-60px;
+    width:220px; height:220px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(46,139,87,0.25) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-stat {
+    padding: 20px 24px;
+    position: relative;
+    z-index: 1;
+    border-right: 1px solid rgba(247,244,238,0.08);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--mint);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(247,244,238,0.5);
+    line-height: 1.5;
+  }
+  .hero-stat-source {
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(247,244,238,0.25);
+    margin-top: 4px;
+  }
+
+  /* ─── STAT GRID ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .stat-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card .stat-label { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+  .stat-card .stat-src   { font-size: 9.5px; font-family: 'JetBrains Mono', monospace; color: var(--ink-faint); margin-top: 6px; }
+  .stat-card.accent { background: #eef7f1; border-color: rgba(31,107,64,0.18); }
+  .stat-card.accent .stat-num { color: var(--green); }
+  .stat-card.amber  { background: var(--amber-l); border-color: rgba(196,124,26,0.2); }
+  .stat-card.amber  .stat-num { color: var(--amber); }
+  .stat-card.coral  { background: var(--coral-l); border-color: rgba(184,67,50,0.2); }
+  .stat-card.coral  .stat-num { color: var(--coral); }
+  .stat-card.blue   { background: var(--blue-l);  border-color: rgba(26,74,122,0.2); }
+  .stat-card.blue   .stat-num { color: var(--blue); }
+  .stat-card.purple { background: var(--purple-l);border-color: rgba(74,42,122,0.2); }
+  .stat-card.purple .stat-num { color: var(--purple); }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-left: 3px solid var(--green);
+    padding: 18px 22px;
+    background: #eef7f1;
+    border-radius: 0 10px 10px 0;
+    margin: 24px 0;
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 600;
+    line-height: 1.65;
+  }
+  .callout.amber  { border-color: var(--amber); background: var(--amber-l); color: #7a4d0a; }
+  .callout.blue   { border-color: var(--blue);  background: var(--blue-l);  color: var(--blue); }
+  .callout.coral  { border-color: var(--coral); background: var(--coral-l); color: #7a2518; }
+  .callout.purple { border-color: var(--purple);background: var(--purple-l);color: #2e1659; }
+  .callout.dark   {
+    border-color: var(--mint);
+    background: var(--forest);
+    color: rgba(247,244,238,0.8);
+    font-style: italic;
+  }
+
+  /* ─── TWO COL ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  @media(max-width:700px){ .three-col { grid-template-columns: 1fr; } }
+
+  /* ─── FEATURE BLOCK ─── */
+  .feature-block {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px;
+    transition: box-shadow 0.2s;
+  }
+  .feature-block:hover { box-shadow: var(--shadow); }
+  .feature-block h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .feature-block p, .feature-block li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-mid);
+  }
+  .feature-block ul { padding-left: 16px; }
+  .feature-block li { margin-bottom: 4px; }
+  .feature-block.accent { border-top: 3px solid var(--green); }
+  .feature-block.amber  { border-top: 3px solid var(--amber); }
+  .feature-block.blue   { border-top: 3px solid var(--blue);  }
+  .feature-block.coral  { border-top: 3px solid var(--coral); }
+  .feature-block.purple { border-top: 3px solid var(--purple);}
+
+  /* ─── ICON FEATURE BLOCK ─── */
+  .icon-block {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .icon-block:hover { box-shadow: var(--shadow); }
+  .icon-block-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-block-icon.g { background: #eef7f1; }
+  .icon-block-icon.a { background: var(--amber-l); }
+  .icon-block-icon.b { background: var(--blue-l); }
+  .icon-block-icon.c { background: var(--coral-l); }
+  .icon-block-icon.p { background: var(--purple-l); }
+  .icon-block h4 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .icon-block p  { font-size: 13px; color: var(--ink-mid); margin-bottom: 0; line-height: 1.6; }
+
+  /* ─── STEP LIST ─── */
+  .step-list {
+    list-style: none;
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: box-shadow 0.2s;
+  }
+  .step-list li:hover { box-shadow: var(--shadow); }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .step-num.green  { background: var(--green); }
+  .step-num.amber  { background: var(--amber); }
+  .step-num.blue   { background: var(--blue);  }
+  .step-num.coral  { background: var(--coral); }
+  .step-content { flex: 1; }
+  .step-content strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .step-content span   { font-size: 13.5px; color: var(--ink-mid); line-height: 1.65; }
+
+  /* ─── TABLES ─── */
+  .table-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    margin: 28px 0;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--forest); }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.7);
+  }
+  tbody td {
+    padding: 14px 18px;
+    color: var(--ink-mid);
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: rgba(247,244,238,0.5); }
+  tbody td:first-child { font-weight: 700; color: var(--ink); }
+  .amt {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--green);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  .risk-cat { color: var(--green) !important; background: #eef7f1 !important; }
+
+  /* ─── SDG BADGES ─── */
+  .sdg-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  .sdg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+  .sdg-badge.g { background: #eef7f1;       color: var(--green); border-color: rgba(31,107,64,0.25); }
+  .sdg-badge.b { background: var(--blue-l);  color: var(--blue);  border-color: rgba(26,74,122,0.25); }
+  .sdg-badge.a { background: var(--amber-l); color: #7a4d0a;      border-color: rgba(196,124,26,0.25); }
+  .sdg-badge.p { background: var(--purple-l);color: var(--purple); border-color: rgba(74,42,122,0.25); }
+  .sdg-badge.c { background: var(--coral-l); color: var(--coral); border-color: rgba(184,67,50,0.25); }
+
+  /* ─── IMPACT BARS ─── */
+  .impact-row { display: flex; flex-direction: column; gap: 14px; margin: 28px 0; }
+  .impact-item { display: flex; align-items: center; gap: 16px; }
+  .impact-label { width: 210px; font-size: 13px; color: var(--ink-mid); flex-shrink: 0; font-weight: 500; }
+  .impact-bar-bg {
+    flex: 1; height: 10px;
+    background: var(--warm);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .impact-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: var(--green);
+    animation: growBar 1.2s ease forwards;
+  }
+  @keyframes growBar {
+    from { width: 0 !important; }
+    to   { }
+  }
+  .impact-val { width: 90px; text-align: right; font-size: 13px; font-weight: 700; color: var(--ink); }
+
+  /* ─── QUOTE BLOCK ─── */
+  .quote-block {
+    margin: 36px 0;
+    padding: 36px 40px;
+    background: var(--forest);
+    border-radius: 16px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-block::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    line-height: 1;
+    color: rgba(126,205,160,0.15);
+    position: absolute;
+    top: -10px; left: 20px;
+    pointer-events: none;
+  }
+  .quote-block p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: rgba(247,244,238,0.9);
+    font-style: italic;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-block cite {
+    display: block;
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mint);
+    letter-spacing: 0.12em;
+    font-style: normal;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 36px;
+    margin: 28px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 12px; bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--green), rgba(31,107,64,0.15));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: box-shadow 0.2s;
+  }
+  .tl-item:hover { box-shadow: var(--shadow); }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -32px; top: 22px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--green);
+  }
+  .tl-phase {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tl-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .tl-body {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+
+  /* ─── LEADERSHIP CARDS ─── */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .leadership-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .leadership-card:hover { box-shadow: var(--shadow); }
+  .leadership-avatar {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--green), var(--mint));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+    font-style: italic;
+  }
+  .leadership-info { flex: 1; }
+  .leadership-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .leadership-role {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .leadership-desc {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ─── TECH SPEC BOX ─── */
+  .tech-spec {
+    background: var(--forest);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin: 28px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .tech-spec::before {
+    content: '';
+    position: absolute;
+    top:-80px; right:-80px;
+    width:240px; height:240px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(46,139,87,0.2) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .tech-spec-title {
+    grid-column: 1 / -1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 24px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tech-spec-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(126,205,160,0.2);
+  }
+  .tech-spec-item {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid rgba(247,244,238,0.07);
+    position: relative;
+    z-index: 1;
+  }
+  .tech-spec-item:nth-child(even) {
+    padding-left: 20px;
+    border-left: 1px solid rgba(247,244,238,0.07);
+  }
+  .tech-spec-key {
+    font-size: 9.5px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(247,244,238,0.35);
+    margin-bottom: 4px;
+  }
+  .tech-spec-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(247,244,238,0.85);
+  }
+  .tech-spec-val em { color: var(--mint); font-style: normal; }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    margin: 28px 0;
+    box-shadow: var(--shadow);
+  }
+  .cg-header { background: var(--forest); }
+  .cg-cell {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+  }
+  .cg-cell:last-child { border-right: none; }
+  .cg-header .cg-cell {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: --mint;
+    border-color: rgba(247,244,238,0.08);
+  }
+  .cg-header .cg-cell.highlight { color: var(--mint); }
+  .cg-row { display: contents; }
+  .cg-row .cg-cell { background: var(--card); }
+  .cg-row:nth-child(even) .cg-cell { background: var(--warm); }
+  .cg-row .cg-cell:first-child { font-weight: 700; color: var(--ink); }
+  .cg-row .cg-cell.highlight { background: #eef7f1; font-weight: 700; color: var(--green); }
+  .tick  { color: var(--green); font-weight: 700; }
+  .cross { color: #999; }
+  .part  { color: var(--amber); font-style: italic; }
+
+  /* ─── NEW SECTION: Market Context ─── */
+  .market-banner {
+    background: linear-gradient(135deg, #eef7f1 0%, #f7f4ee 100%);
+    border: 1px solid rgba(31,107,64,0.15);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin: 28px 0;
+  }
+  .market-banner h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .market-banner p { font-size: 14px; color: var(--ink-mid); margin-bottom: 0; }
+
+  /* ─── REVENUE FLOW ─── */
+  .rev-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0;
+    align-items: center;
+    margin: 28px 0;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .rev-flow-node {
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .rev-flow-node:nth-child(2n) {
+    background: var(--warm);
+  }
+  .rev-flow-arrow {
+    font-size: 20px;
+    color: var(--ink-faint);
+    padding: 0 8px;
+    text-align: center;
+  }
+  .rev-flow-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .rev-flow-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .rev-flow-desc {
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* ─── REFERENCE LIST ─── */
+  .reference-list {
+    list-style: none;
+    counter-reset: refs;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .reference-list li {
+    counter-increment: refs;
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding-left: 28px;
+    position: relative;
+  }
+  .reference-list li::before {
+    content: counter(refs, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-faint);
+    top: 3px;
+    font-weight: 500;
+  }
+
+  /* ─── INSIGHT PILL ─── */
+  .insight-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .insight-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 30px;
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    font-weight: 500;
+  }
+  .insight-pill-icon {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #eef7f1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+
+  /* ─── SECTION INTRO ─── */
+  .section-intro {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  /* ─── FOOTER ─── */
+  .doc-footer {
+    background: var(--forest);
+    color: rgba(247,244,238,0.4);
+    padding: 48px 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .doc-footer-left {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(247,244,238,0.6);
+  }
+  .doc-footer-left em { color: var(--mint); font-style: italic; }
+  .doc-footer-right { font-size: 11px; letter-spacing: 0.06em; }
+  .doc-footer-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .doc-footer-links span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.10em;
+    color: rgba(247,244,238,0.3);
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .toc-nav { display: none; }
+    .cover { min-height: auto; padding: 60px; }
+    .page { padding: 40px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .cover-inner > * {
+    animation: fadeUp 0.8s ease both;
+  }
+  .cover-inner > *:nth-child(1) { animation-delay: 0.1s; }
+  .cover-inner > *:nth-child(2) { animation-delay: 0.25s; }
+  .cover-inner > *:nth-child(3) { animation-delay: 0.4s; }
+  .cover-inner > *:nth-child(4) { animation-delay: 0.55s; }
+  .cover-inner > *:nth-child(5) { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="toc-nav">
+  <div class="nav-logo">Link<em>Cycle</em> AI</div>
+  <a href="#team">Team</a>
+  <a href="#problem">Problem</a>
+  <a href="#solution">Solution</a>
+  <a href="#enterprise">Enterprise</a>
+  <a href="#business">Business Model</a>
+  <a href="#implementation">Rollout</a>
+  <a href="#beneficiaries">Beneficiaries</a>
+  <a href="#impact">Impact</a>
+  <a href="#sustainability">Sustainability</a>
+  <a href="#market">Market Context</a>
+  <a href="#policy">Policy</a>
+  <a href="#risk">Risk</a>
+  <a href="#summary">Summary</a>
+</nav>
+
+<!-- ─── COVER ─── -->
+<div class="cover">
+  <div class="cover-bg-orb o1"></div>
+  <div class="cover-bg-orb o2"></div>
+  <div class="cover-bg-orb o3"></div>
+
+  <div class="cover-inner">
+    <div class="cover-eyebrow">
+      <div class="cover-eyebrow-line"></div>
+      <span>Social Enterprise Proposal · Public Administration · 2025–26</span>
+    </div>
+
+    <h1>Link<em>Cycle</em></h1>
+    <div class="cover-ai-tag">// AI-Powered Circular Tech</div>
+
+    <p class="cover-tagline">Transforming discarded corporate hardware into AI-ready workstations for Pakistan's students, freelancers, and underserved communities — permanently closing the digital divide, one device at a time.</p>
+
+    <div class="cover-meta-strip">
+      <div class="cover-meta-item"><label>Enterprise Type</label><span>Social Enterprise (Hybrid)</span></div>
+      <div class="cover-meta-item"><label>Sector</label><span>Digital Inclusion / EdTech</span></div>
+      <div class="cover-meta-item"><label>Pilot City</label><span>Gujranwala, Punjab</span></div>
+      <div class="cover-meta-item"><label>National Scale</label><span>10 Cities by Year 4</span></div>
+      <div class="cover-meta-item"><label>Model</label><span>Circular Economy</span></div>
+    </div>
+  </div>
+
+  <div class="cover-footer-bar">
+    <div class="sdg-cluster">
+      <span class="sdg-cluster-label">SDGs</span>
+      <span class="sdg-dot">SDG 4</span>
+      <span class="sdg-dot">SDG 8</span>
+      <span class="sdg-dot">SDG 9</span>
+      <span class="sdg-dot">SDG 10</span>
+      <span class="sdg-dot">SDG 12</span>
+      <span class="sdg-dot">SDG 17</span>
+    </div>
+    <div class="cover-year">LINKCYCLE-AI-2026 · CONFIDENTIAL DRAFT</div>
+  </div>
+</div>
+
+
+<!-- ─── PAGE ─── -->
+<div class="page">
+
+  <!-- ══════════════════════ SECTION 00: TEAM ══════════════════════ -->
+  <div id="team" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">00</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Meet the Founders</div>
+      <h2 class="section-title">Leadership & Team Structure</h2>
+    </div>
+  </div>
+
+  <p class="section-intro">LinkCycle AI is founded by a multidisciplinary team combining expertise in strategy, operations, product design, social impact, and programme coordination — unified by a single mission: to close Pakistan's hardware divide.</p>
+
+  <div class="leadership-grid">
+    <div class="leadership-card">
+      <div class="leadership-avatar">S</div>
+      <div class="leadership-info">
+        <div class="leadership-name">Saira Mughal</div>
+        <div class="leadership-role">Founder & Head of Strategy</div>
+        <div class="leadership-desc">Leads overall vision, direction, and strategic decisions. Responsible for investor relations, institutional partnerships, and long-term positioning.</div>
+      </div>
+    </div>
+    <div class="leadership-card">
+      <div class="leadership-avatar">Z</div>
+      <div class="leadership-info">
+        <div class="leadership-name">Zaina Kamran</div>
+        <div class="leadership-role">Head of Operations</div>
+        <div class="leadership-desc">Designs and manages the end-to-end logistics and execution pipeline — from hardware collection to beneficiary delivery and quality assurance.</div>
+      </div>
+    </div>
+    <div class="leadership-card">
+      <div class="leadership-avatar">A</div>
+      <div class="leadership-info">
+        <div class="leadership-name">Adnan Majeed</div>
+        <div class="leadership-role">Head of Product Design</div>
+        <div class="leadership-desc">Develops the LinkCycle device experience, software stack curation, AI tool configuration, and the Digital Champion framework.</div>
+      </div>
+    </div>
+    <div class="leadership-card">
+      <div class="leadership-avatar">I</div>
+      <div class="leadership-info">
+        <div class="leadership-name">Iqra Baloch</div>
+        <div class="leadership-role">Head of Impact & Growth</div>
+        <div class="leadership-desc">Focuses on beneficiary outcomes, impact measurement, KPI reporting, scalability strategy, and securing long-term venture sustainability.</div>
+      </div>
+    </div>
+    <div class="leadership-card">
+      <div class="leadership-avatar">R</div>
+      <div class="leadership-info">
+        <div class="leadership-name">Rozlin Akbar</div>
+        <div class="leadership-role">Head of Coordination</div>
+        <div class="leadership-desc">Supports cross-functional work, organizes execution across teams, manages government and NGO liaison, and ensures smooth team integration.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    All five co-founders are Public Administration students — uniquely positioned to bridge private enterprise, social impact, and government policy in one integrated venture.
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 01: PROBLEM ══════════════════════ -->
+  <div id="problem" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">01</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Identifying the Problem</div>
+      <h2 class="section-title">Digital Poverty & the AI Divide in Pakistan</h2>
+    </div>
+  </div>
+
+  <p class="section-intro">Pakistan faces a severe and widening digital divide. While the global economy is rapidly shifting toward AI-powered work, the majority of Pakistani youth — particularly in Tier-2 and Tier-3 cities — lack access to the computing hardware needed to participate in this transition.</p>
+
+  <p><strong>The core contradiction:</strong> Pakistan's corporate sector routinely retires high-performance computers every 3–5 years. These machines — capable of running AI tools, development environments, and professional software — are discarded, destroyed, or exported as e-waste. Meanwhile, millions of students sit in front of dysfunctional or absent computers.</p>
+
+  <div class="hero-stat-band">
+    <div class="hero-stat">
+      <div class="hero-stat-num">54.4%</div>
+      <div class="hero-stat-label">of Pakistan's population (≈139M people) remained offline at end of 2025</div>
+      <div class="hero-stat-source">DataReportal · Digital 2026: Pakistan</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">29.3%</div>
+      <div class="hero-stat-label">of Pakistani youth (15–29) are NEET — Not in Employment, Education, or Training</div>
+      <div class="hero-stat-source">ILO / Pakistan Labour Force Survey 2024</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">500K</div>
+      <div class="hero-stat-label">metric tonnes of e-waste generated in Pakistan annually, with almost no formal recycling</div>
+      <div class="hero-stat-source">The Nation / Pakistan EPA, 2024</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$1B+</div>
+      <div class="hero-stat-label">in annual freelance earnings now generated, yet millions more are blocked by lack of hardware</div>
+      <div class="hero-stat-source">PAFLA / Arab News, Sep 2025</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card accent">
+      <div class="stat-num">2.3M</div>
+      <div class="stat-label">Active freelancers in Pakistan — ranked among the world's top 5 freelancing markets</div>
+      <div class="stat-src">PAFLA, 2025</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-num">44.9%</div>
+      <div class="stat-label">of jobseekers aged 15–24 are unemployed; female unemployment far exceeds male rates</div>
+      <div class="stat-src">Pakistan Budget 2025–26</div>
+    </div>
+    <div class="stat-card coral">
+      <div class="stat-num">78%</div>
+      <div class="stat-label">of government school computer labs have non-functional or severely outdated machines</div>
+      <div class="stat-src">Ministry of Education, Pakistan</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-num">62B kg</div>
+      <div class="stat-label">of global e-waste generated in 2022 — only 22.3% was formally recycled</div>
+      <div class="stat-src">Global E-Waste Monitor 2024, UNITAR/ITU</div>
+    </div>
+  </div>
+
+  <p><strong>Who is affected?</strong> Students in public schools and universities, early-career freelancers, women in vocational training, and youth in semi-urban areas (Gujranwala, Faisalabad, Multan, Hyderabad) are the most affected. These groups have the ambition and talent to compete in the digital economy — but are locked out by hardware poverty.</p>
+
+  <div class="callout amber">
+    "Pakistan's freelancing community is on the verge of a major milestone, with earnings expected to exceed $1 billion annually. Our freelancers are bringing foreign exchange, building global trust in Pakistani talent, and creating opportunities for themselves, fellow youngsters, and women." — Ibrahim Amin, Chairman, Pakistan Freelancers' Association (PAFLA), September 2025
+  </div>
+
+  <p><strong>Why is this important in Pakistan specifically?</strong> Pakistan's National IT Policy, the Digital Pakistan Initiative, and the PM's Freelance Pakistan Program all set targets for digital employment — but none adequately address the hardware gap at the base of the pyramid. Over 60% of Pakistan's population is under 30. This youth bulge is either a demographic dividend or a ticking time bomb — the difference lies in whether these young people have the tools to participate in the digital economy.</p>
+
+  <p>Additionally, Pakistan's e-waste problem is growing without a formal solution. Currently, over 500,000 metric tonnes of electronic waste are generated annually with almost no certified formal recycling infrastructure. Hazardous materials from improperly discarded electronics contaminate soil and groundwater across nine major Pakistani cities. LinkCycle directly addresses this crisis through a certified circular economy approach.</p>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 02: SOLUTION ══════════════════════ -->
+  <div id="solution" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">02</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Innovative Solution</div>
+      <h2 class="section-title">AI-Ready Refurbished Workstations — Not Just Donations</h2>
+    </div>
+  </div>
+
+  <p class="section-intro">LinkCycle AI collects premium retired corporate computers, professionally refurbishes and upgrades them, installs a curated AI productivity software stack, and distributes them as fully functional AI-enabled workstations to verified students and freelancers at subsidized or zero cost.</p>
+
+  <div class="callout blue">
+    The key innovation: we do not donate devices. We deliver complete digital productivity systems — hardware + software + training + community — as a single integrated package.
+  </div>
+
+  <p><strong>How does it work?</strong> The LinkCycle pipeline is a five-stage circular process:</p>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num green">1</div>
+      <div class="step-content">
+        <strong>Source</strong>
+        <span>Sign MOUs with corporations for regular hardware donation after their 3–5 year asset refresh cycles. Devices are collected in bulk. A CSR tax certificate and data destruction report is issued to every donating company upon collection.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">2</div>
+      <div class="step-content">
+        <strong>Refurbish</strong>
+        <span>Every device undergoes full diagnostics, NIST 800-88 data sanitization, hardware repair, and targeted component upgrades (RAM expansion to 8GB+, SSD installation). Devices that fail our minimum performance threshold are parted out and proceeds fund operations.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">3</div>
+      <div class="step-content">
+        <strong>Optimize</strong>
+        <span>Each device receives a pre-configured system image: Ubuntu/Windows, Python, VS Code, AI tools (Ollama running Phi-3 Mini, Stable Diffusion Lite), productivity tools (Canva offline, LibreOffice), and a curated offline learning library. No internet connection required to begin using AI tools.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">4</div>
+      <div class="step-content">
+        <strong>Distribute</strong>
+        <span>Devices are matched to verified recipients through partner organizations: schools, NAVTTC centres, TEVTA institutes, and registered freelancer communities. Priority scoring considers household income (bottom 40%), current digital access level, skill intent, and gender (30% reserved allocation for women).</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">5</div>
+      <div class="step-content">
+        <strong>Support</strong>
+        <span>Recipients receive 3 months of structured onboarding: weekly virtual workshops, WhatsApp community access, peer mentors, and a 30-day AI tools curriculum pre-loaded on every device. Digital Champions at every hub provide ongoing in-person support and basic device maintenance.</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="tech-spec">
+    <div class="tech-spec-title">// Device Technical Specification</div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Primary AI Model</div>
+      <div class="tech-spec-val"><em>Microsoft Phi-3 Mini</em> (3.8B Parameters)</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">AI Runtime</div>
+      <div class="tech-spec-val"><em>Ollama / GPT4All</em> — 0 kb/s internet</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">RAM</div>
+      <div class="tech-spec-val"><em>8–16 GB</em> DDR4 (upgraded)</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Processor</div>
+      <div class="tech-spec-val"><em>Intel Core i5</em> 8th–10th Gen</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Storage</div>
+      <div class="tech-spec-val"><em>256–512 GB SSD</em> (upgraded)</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">OS Layer</div>
+      <div class="tech-spec-val"><em>Ubuntu 22.04 LTS</em> / Windows 10</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Productivity Layer</div>
+      <div class="tech-spec-val"><em>VS Code, Python, LibreOffice,</em> Canva</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Data Sanitization</div>
+      <div class="tech-spec-val"><em>NIST SP 800-88</em> Certified Wipe</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Creative AI</div>
+      <div class="tech-spec-val"><em>Stable Diffusion Lite</em> (offline)</div>
+    </div>
+    <div class="tech-spec-item">
+      <div class="tech-spec-key">Update Method</div>
+      <div class="tech-spec-val"><em>USB "Update Packs"</em> via Champions</div>
+    </div>
+  </div>
+
+  <p><strong>Why is this different from existing solutions?</strong> Government laptop schemes (PM Laptop Scheme, CM Laptop Scheme) distribute new, generic laptops with no support or skill-building component. Charity drives give low-spec donated devices. Neither prepares users for AI-era work.</p>
+
+  <div class="compare-grid">
+    <div class="cg-row cg-header">
+      <div class="cg-cell">Feature</div>
+      <div class="cg-cell highlight">LinkCycle AI</div>
+      <div class="cg-cell">Govt. Laptop Scheme</div>
+      <div class="cg-cell">Charity Donations</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">AI-ready software stack</div>
+      <div class="cg-cell highlight tick">✓ Pre-installed</div>
+      <div class="cg-cell cross">✗</div>
+      <div class="cg-cell cross">✗</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Structured skills training</div>
+      <div class="cg-cell highlight tick">✓ 90-day program</div>
+      <div class="cg-cell cross">✗</div>
+      <div class="cg-cell cross">✗</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Offline AI capability</div>
+      <div class="cg-cell highlight tick">✓ Full offline</div>
+      <div class="cg-cell cross">✗</div>
+      <div class="cg-cell cross">✗</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Data destruction certificate</div>
+      <div class="cg-cell highlight tick">✓ NIST-certified</div>
+      <div class="cg-cell cross">✗</div>
+      <div class="cg-cell cross">✗</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Community hub support</div>
+      <div class="cg-cell highlight tick">✓ Digital Champions</div>
+      <div class="cg-cell cross">✗</div>
+      <div class="cg-cell part">Partial</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">E-waste reduction</div>
+      <div class="cg-cell highlight tick">✓ Core mission</div>
+      <div class="cg-cell cross">✗ Adds waste</div>
+      <div class="cg-cell part">Partial</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Self-sustaining revenue</div>
+      <div class="cg-cell highlight tick">✓ B2B model</div>
+      <div class="cg-cell cross">✗ Budget-dependent</div>
+      <div class="cg-cell cross">✗ Donation-dependent</div>
+    </div>
+    <div class="cg-row">
+      <div class="cg-cell">Target: bottom 40%</div>
+      <div class="cg-cell highlight tick">✓ Income-screened</div>
+      <div class="cg-cell part">Merit-based</div>
+      <div class="cg-cell part">Varies</div>
+    </div>
+  </div>
+
+  <div class="feature-block accent">
+    <h4>The Institutional Custodianship Model</h4>
+    <p>Unlike traditional donation programs that often lead to "hardware abandonment" or unauthorized resale, LinkCycle AI operates on a Custodianship Model:</p>
+    <ul>
+      <li><strong>24-Month Rule:</strong> For the first 24 months, legal ownership of the hardware remains with LinkCycle AI.</li>
+      <li><strong>Community Hubs:</strong> Schools and libraries act as primary custodians, ensuring machines are maintained and used daily by students.</li>
+      <li><strong>Individual Tracking:</strong> For freelancers and advanced students, continued access is governed by a "Participation Agreement" — an incentive for active use rather than passive possession.</li>
+      <li><strong>Earned-Ownership Path:</strong> If a Hub or individual maintains the device and meets impact milestones for two years, legal title transfers to them — completing the journey from beneficiary to owner. This protects corporate donors from seeing their hardware on the black market.</li>
+    </ul>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 03: SOCIAL ENTERPRISE ══════════════════════ -->
+  <div id="enterprise" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">03</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Why It Is a Social Enterprise</div>
+      <h2 class="section-title">Both Mission-Driven and Financially Self-Sustaining</h2>
+    </div>
+  </div>
+
+  <p>LinkCycle AI is a social enterprise — not a charity, not a commercial business. It is a hybrid: it generates revenue to sustain and scale itself, while its core purpose is social impact. Every rupee earned is reinvested to reach more beneficiaries.</p>
+
+  <div class="two-col">
+    <div class="feature-block accent">
+      <h4>🌱 Social Impact</h4>
+      <p>Bridging the hardware gap for students, freelancers, and women in underserved areas. Enabling access to AI tools that create economic mobility. Reducing e-waste and extending the productive life of technology across Pakistan's cities and peri-urban zones.</p>
+    </div>
+    <div class="feature-block amber">
+      <h4>💰 Revenue Model</h4>
+      <p>Revenue is earned through B2B services to corporations (certified disposal, CSR reporting), subsidized sales to middle-income buyers, and service contracts with government institutions. Impact does not depend on charity or grants after Year 1.</p>
+    </div>
+  </div>
+
+  <div class="callout purple">
+    The distinction: charities give away resources until funds run out. Businesses maximize profit. LinkCycle AI does neither — it uses market mechanisms to permanently solve a social problem at scale. Every additional corporate contract funds additional free device distributions.
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 04: BUSINESS MODEL ══════════════════════ -->
+  <div id="business" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">04</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Business Model</div>
+      <h2 class="section-title">How LinkCycle AI Earns, Spends, and Survives</h2>
+    </div>
+  </div>
+
+  <p><strong>Three distinct customer segments</strong>, each generating a different revenue stream:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer Segment</th>
+          <th>What They Buy</th>
+          <th>Revenue Type</th>
+          <th>Est. Revenue / Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Corporations (banks, telecom, FMCG)</td>
+          <td>Certified IT asset disposal + CSR report + NIST data wipe certificate</td>
+          <td>B2B service fee</td>
+          <td class="amt">PKR 2,000–5,000 / device</td>
+        </tr>
+        <tr>
+          <td>Middle-income students / SMEs</td>
+          <td>Subsidized refurbished AI workstation (below market price, above cost)</td>
+          <td>Product sale</td>
+          <td class="amt">PKR 25,000–40,000</td>
+        </tr>
+        <tr>
+          <td>Government / NGO institutions</td>
+          <td>Bulk supply of configured lab machines + Digital Champion training</td>
+          <td>Institutional contract</td>
+          <td class="amt">PKR 15,000–22,000 / unit</td>
+        </tr>
+        <tr>
+          <td>Corporations (CSR branding programs)</td>
+          <td>Sponsored device distribution (their brand, our logistics + impact report)</td>
+          <td>Sponsorship / grant</td>
+          <td class="amt">PKR 500,000–2M / program</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Cost structure:</strong> Primary costs are refurbishment labor (PKR 800–1,500/device), component upgrades (PKR 2,000–6,000/device), logistics, and staff salaries. Operating costs per device average <strong>PKR 8,000–12,000</strong> — well below the PKR 25,000+ minimum market price for comparable hardware, creating a sustainable margin that cross-subsidizes free distributions.</p>
+
+  <div class="callout amber">
+    Cross-subsidy model: For every 2 devices sold at market price, 1 device is distributed free to a verified low-income beneficiary. Revenue from B2B corporate clients fully covers operational overhead.
+  </div>
+
+  <div class="feature-block blue">
+    <h4>The Digital Champion Framework</h4>
+    <p>To ensure long-term utility beyond the initial distribution, every LinkCycle Hub is assigned a trained "Digital Champion" — a local community leader equipped to act as an onsite mentor and basic technical steward. Champions lower the intimidation barrier for new AI tool users, conduct weekly practical sessions, push software updates via USB, and ensure the hardware is continuously used for high-impact activities like freelancing, education, and skills training. Champions are also a future career pathway: trained and certified by LinkCycle as a community tech role.</p>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 05: IMPLEMENTATION ══════════════════════ -->
+  <div id="implementation" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">05</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Implementation Plan</div>
+      <h2 class="section-title">From Pilot to National Scale</h2>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">Phase 1 · Months 1–6</div>
+      <div class="tl-title">🏁 Pilot — Gujranwala, Punjab</div>
+      <div class="tl-body">Establish one refurbishment workshop (≈1,200 sq ft). Hire 4 technicians, 1 operations manager, 1 outreach officer. Sign MOUs with 3 corporations and 2 partner schools/NAVTTC centres. Process first 150 devices. Distribute 50 free to verified low-income recipients; sell 100 at subsidized price. Train 5 Digital Champions. <strong>Budget: PKR 3.5M</strong> (seed from impact investors / social enterprise grants).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Phase 2 · Months 7–18</div>
+      <div class="tl-title">🚀 Expansion — Lahore + Faisalabad</div>
+      <div class="tl-body">Open 2 additional hub workshops. Scale to 600 devices per month. Sign first government institutional contract (NAVTTC / TEVTA). Launch WhatsApp-based online support community. Team grows to 25 full-time staff. Achieve operational self-sufficiency — revenue covers all costs without grants. Launch impact reporting dashboard for corporate donors.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Phase 3 · Year 3–5</div>
+      <div class="tl-title">🌐 National Scale — 10 Cities</div>
+      <div class="tl-body">Presence in Karachi, Islamabad, Multan, Peshawar, Quetta, and 4 secondary cities. Process 3,000+ devices per month. Formal partnership with IGNITE / PITB / Ministry of IT for policy integration. 100+ full-time jobs created. 15,000+ beneficiaries served annually. Pursue franchise-style replication model for new cities — each hub follows the same template playbook.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Phase 4 · Year 6+</div>
+      <div class="tl-title">🏛️ National Infrastructure Partner</div>
+      <div class="tl-body">LinkCycle becomes the certified national backbone for ethical IT asset disposal in Pakistan. All major corporations route retired hardware through LinkCycle. Full PPP status with federal and provincial governments. Exports the model to Bangladesh, Nigeria, or Indonesia as a regional circular economy blueprint. Annual impact: 50,000+ beneficiaries, 500+ tonnes e-waste diverted.</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Core staff needed at pilot launch</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="stat-num">PKR 3.5M</div>
+      <div class="stat-label">Estimated seed capital required for pilot phase</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-num">Month 8</div>
+      <div class="stat-label">Projected operational break-even point</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-num">150</div>
+      <div class="stat-label">Devices to be processed in the pilot phase (months 1–6)</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Value to Corporate Donors:</strong> LinkCycle provides a NIST 800-88 Certificate of Data Sanitization for every device, guaranteeing that corporate data is irretrievably destroyed to the international standard. This eliminates data breach liability risk for donor organizations and satisfies their legal compliance obligations under PECA 2016 and corporate data governance policies.
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 06: BENEFICIARIES ══════════════════════ -->
+  <div id="beneficiaries" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">06</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Target Beneficiaries</div>
+      <h2 class="section-title">Who Benefits — and How</h2>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="icon-block">
+      <div class="icon-block-icon g">🎓</div>
+      <div>
+        <h4>Students (Ages 16–25)</h4>
+        <p>Public school and university students who cannot afford a laptop. Priority to those enrolled in computer science, IT, or vocational programs in Tier-2 and Tier-3 cities.</p>
+      </div>
+    </div>
+    <div class="icon-block">
+      <div class="icon-block-icon a">💼</div>
+      <div>
+        <h4>Freelancers & Aspiring Professionals</h4>
+        <p>Pakistan's 2.3M+ active freelancers — most earning from smartphones. A proper AI-ready workstation unlocks Upwork, Fiverr, graphic design, coding, and AI-assisted service delivery.</p>
+      </div>
+    </div>
+    <div class="icon-block">
+      <div class="icon-block-icon b">👩‍💻</div>
+      <div>
+        <h4>Women in Vocational Training</h4>
+        <p>Women enrolled in NAVTTC / TEVTA institutes who cannot access home computing. Digital tools expand earning opportunities without requiring mobility outside the home — a critical barrier in peri-urban areas.</p>
+      </div>
+    </div>
+    <div class="icon-block">
+      <div class="icon-block-icon c">🏙️</div>
+      <div>
+        <h4>Youth in Underserved Areas</h4>
+        <p>Young people in peri-urban and semi-rural Punjab and Sindh who have the skill and ambition but lack the hardware. Specifically prioritized through income-based eligibility screening.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    Priority scoring system: applicants are ranked by household income (bottom 40%), current digital access (none / smartphone only), enrollment in education or training, and gender (30% reserved allocation for women). This is a data-driven allocation process, not discretionary or political.
+  </div>
+
+  <div class="insight-row">
+    <div class="insight-pill"><div class="insight-pill-icon">📍</div> Gujranwala, Faisalabad, Multan — Priority Pilot Cities</div>
+    <div class="insight-pill"><div class="insight-pill-icon">🎯</div> Bottom 40% income bracket targeted</div>
+    <div class="insight-pill"><div class="insight-pill-icon">♀️</div> Minimum 30% women beneficiaries</div>
+    <div class="insight-pill"><div class="insight-pill-icon">🏫</div> Schools, libraries, NAVTTC centres as hubs</div>
+    <div class="insight-pill"><div class="insight-pill-icon">📱</div> Smartphone-only households prioritized</div>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 07: IMPACT ══════════════════════ -->
+  <div id="impact" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">07</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Impact Measurement</div>
+      <h2 class="section-title">Measurable, Trackable, Reportable Outcomes</h2>
+    </div>
+  </div>
+
+  <p>LinkCycle AI measures impact across three dimensions: <strong>economic</strong>, <strong>digital</strong>, and <strong>environmental</strong>. All beneficiaries are tracked at 3-month, 6-month, and 12-month intervals through a lightweight mobile-based survey system operated by Digital Champions at each hub.</p>
+
+  <div class="impact-row">
+    <div class="impact-item">
+      <div class="impact-label">Devices distributed (Year 1)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:30%;background:var(--green)"></div></div>
+      <div class="impact-val">600+</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">Direct beneficiaries (Year 1)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:45%;background:var(--green)"></div></div>
+      <div class="impact-val">1,800+</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">Avg. income increase (freelancers)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:60%;background:var(--amber)"></div></div>
+      <div class="impact-val">+PKR 12K/mo</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">E-waste diverted (Year 1)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:40%;background:var(--blue)"></div></div>
+      <div class="impact-val">~8,000 kg</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">CO₂ emissions prevented / device</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:55%;background:var(--green)"></div></div>
+      <div class="impact-val">~316 kg</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">Women beneficiaries (target)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:30%;background:var(--coral)"></div></div>
+      <div class="impact-val">30% quota</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">Jobs created (Year 2)</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:25%;background:var(--green)"></div></div>
+      <div class="impact-val">25+ jobs</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-label">Employed/freelancing within 90 days</div>
+      <div class="impact-bar-bg"><div class="impact-bar-fill" style="width:65%;background:var(--amber)"></div></div>
+      <div class="impact-val">Target: 65%</div>
+    </div>
+  </div>
+
+  <p><strong>Key Performance Indicators (KPIs):</strong> Devices processed per month, percentage of beneficiaries reporting income generation within 90 days, Net Promoter Score from beneficiaries, kg of e-waste diverted, corporate partners signed, and revenue-to-social-distribution ratio (target: 2:1 by Year 2).</p>
+
+  <div class="callout">
+    Environmental note: According to Circular Computing's remanufacturing research, a remanufactured laptop produces only 6.34% of the CO₂ emissions compared with manufacturing a new machine, and prevents approximately 316 kg of CO₂ per device. At 600 devices in Year 1, LinkCycle prevents an estimated 190,000 kg of CO₂ emissions.
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 08: SUSTAINABILITY ══════════════════════ -->
+  <div id="sustainability" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">08</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Sustainability & Scalability</div>
+      <h2 class="section-title">Built to Last, Designed to Scale</h2>
+    </div>
+  </div>
+
+  <p><strong>Will this survive long-term?</strong> Yes — because LinkCycle AI does not depend on charity or grants after the pilot phase. Its revenue model is structurally sustainable: corporations continuously retire hardware (the supply is permanent), and demand for affordable computers never decreases. The cross-subsidy model means social impact scales with commercial activity.</p>
+
+  <div class="two-col">
+    <div class="feature-block accent">
+      <h4>Financial Sustainability</h4>
+      <p>B2B corporate service fees generate stable base revenue. Institutional government contracts provide recurring large-order income. Subsidized sales generate margin. By Year 2, operations are 100% self-funded without grants. The global refurbished laptop market is projected to grow from $5.7B in 2025 to $9.6B in 2034 — structurally, the model is riding a global wave.</p>
+    </div>
+    <div class="feature-block blue">
+      <h4>Operational Scalability</h4>
+      <p>The hub-and-spoke model is replicable: each city hub follows the same template (workshop, staff structure, partner network). A franchise-style playbook allows rapid rollout to 10 cities by Year 4. Each new hub uses locally sourced hardware from city-specific corporations — supply is decentralized.</p>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    Long-term vision: LinkCycle AI becomes the national backbone for ethical IT asset disposal in Pakistan — a certified circular economy partner for every major corporation, while maintaining its social mission at the core. This mirrors how companies like Back Market (Paris, 2014) scaled to 30M+ remanufactured products across 17 markets within a decade.
+  </div>
+
+  <p><strong>Can it expand nationally?</strong> Pakistan has 24 major cities with significant corporate sectors and underserved youth populations. Each city has sufficient supply of retiring corporate hardware and a ready recipient base. The model has been validated in similar contexts — the World Bank's KP Digital Jobs programme trained 13,000 youth (including 4,000 women) and proved that structured digital access programs generate measurable income outcomes. LinkCycle provides the missing hardware layer that such programmes require.</p>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 09 (NEW): MARKET CONTEXT ══════════════════════ -->
+  <div id="market" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">09</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Global Market Context</div>
+      <h2 class="section-title">Riding a Global Circular Economy Wave</h2>
+    </div>
+  </div>
+
+  <p class="section-intro">LinkCycle AI does not operate in isolation. It is aligned with powerful global market trends — making its business model not just socially compelling, but commercially timely.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card accent">
+      <div class="stat-num">$5.7B</div>
+      <div class="stat-label">Global refurbished computers & laptops market size in 2025, growing at 5.9% CAGR to $9.6B by 2034</div>
+      <div class="stat-src">Grand View Market Insights, 2025</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-num">7.2%</div>
+      <div class="stat-label">Only 7.2% of the global economy is currently circular — a massive gap representing enormous opportunity</div>
+      <div class="stat-src">UNCTAD Digital Economy Report 2024</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-num">$108B</div>
+      <div class="stat-label">Projected global electronics recycling market size by 2030, up from $37B in 2022</div>
+      <div class="stat-src">UNCTAD / EPA, 2024</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-num">11.5%</div>
+      <div class="stat-label">CAGR of the refurbished computers market (Cognitive Market Research estimate, 2025–2033)</div>
+      <div class="stat-src">Cognitive Market Research, 2025</div>
+    </div>
+  </div>
+
+  <div class="market-banner">
+    <h4>Why Right Now?</h4>
+    <p>Major global OEMs are entering the certified refurbishment space: Lenovo launched its "Certified Refurbished Products" initiative in 2024, HP launched a refurbished laptop program specifically targeting students and SMEs in emerging markets in early 2025, and Back Market has sold 30M+ refurbished devices across 17 markets. This validates the model and signals that the global market is moving toward circularity. Pakistan's corporate sector retires hardware at the same rate as its global counterparts — but has no certified, socially-conscious destination for that hardware. LinkCycle fills that gap.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="feature-block">
+      <h4>Pakistan's Freelance Growth Trajectory</h4>
+      <p>Pakistan is already ranked among the world's top 5 freelancing markets with 2.3M+ active freelancers. Freelance remittances are projected to exceed $530M in FY2024–25, with PAFLA expecting earnings to surpass $1 billion annually with targeted policy support. The hardware gap is the single biggest preventable constraint on this growth.</p>
+    </div>
+    <div class="feature-block">
+      <h4>The Offline AI Advantage</h4>
+      <p>Microsoft's Phi-3 Mini (3.8B parameters) runs efficiently on 8GB RAM consumer hardware, delivering real-time AI tutoring, code completion, and content generation with zero internet dependency. This "edge AI" paradigm is the critical technical insight that makes LinkCycle viable for users with limited or no connectivity — the vast majority of Pakistan's underserved youth.</p>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 10: POLICY ══════════════════════ -->
+  <div id="policy" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">10</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Link with Public Administration</div>
+      <h2 class="section-title">Governance, Policy Alignment & SDG Integration</h2>
+    </div>
+  </div>
+
+  <p>LinkCycle AI is not operating in isolation — it is a direct complement to Pakistan's existing policy framework and an instrument for delivering public service goals that the government has set but struggled to achieve.</p>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num blue">✓</div>
+      <div class="step-content">
+        <strong>Digital Pakistan Policy (2018–present) & National Digital Policy 2024–2028</strong>
+        <span>Directly supports the government's stated goal of expanding digital access to underserved populations — particularly the hardware component that state programs have consistently failed to address. LinkCycle AI directly implements the "Digital Inclusion" and "Green IT" mandates while reducing the foreign exchange burden of importing new electronics.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num blue">✓</div>
+      <div class="step-content">
+        <strong>PM Freelance Pakistan Program</strong>
+        <span>Complements government training initiatives by solving the device gap. A freelancer trained by a government bootcamp but without a laptop cannot monetize that training. LinkCycle fills this exact gap — it is the last-mile infrastructure the Freelance Pakistan program needs to achieve its targets.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num blue">✓</div>
+      <div class="step-content">
+        <strong>NAVTTC Partnership Opportunity (300+ Training Centres)</strong>
+        <span>Formal partnership opportunity: supply configured AI workstations to NAVTTC's 300+ training centres across Pakistan, significantly upgrading the quality of digital skills training at zero budget cost to government. LinkCycle's institutional pricing makes this viable even within NAVTTC's constrained procurement budgets.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num blue">✓</div>
+      <div class="step-content">
+        <strong>Pakistan Environmental Protection Act & Basel Convention Obligations</strong>
+        <span>LinkCycle's circular economy model directly supports Pakistan's international commitments under the Basel Convention to reduce hazardous e-waste. Our certified disposal service provides an auditable, NIST-compliant record for corporate compliance — building a data layer for evidence-based environmental governance.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num blue">✓</div>
+      <div class="step-content">
+        <strong>Public-Private Partnership (PPP) Vehicle</strong>
+        <span>LinkCycle AI functions as a PPP instrument — allowing government to achieve digital inclusion targets without full budget allocation by leveraging corporate hardware, private operational capacity, and civil society networks. It generates the impact data (beneficiary profiles, income outcomes, e-waste metrics) that government ministries need for evidence-based digital policy planning.</span>
+      </div>
+    </li>
+  </ul>
+
+  <p><strong>SDG Alignment:</strong></p>
+  <div class="sdg-row">
+    <span class="sdg-badge g">SDG 4 — Quality Education</span>
+    <span class="sdg-badge a">SDG 8 — Decent Work & Economic Growth</span>
+    <span class="sdg-badge b">SDG 9 — Industry, Innovation & Infrastructure</span>
+    <span class="sdg-badge p">SDG 10 — Reduced Inequalities</span>
+    <span class="sdg-badge g">SDG 12 — Responsible Consumption & Production</span>
+    <span class="sdg-badge b">SDG 13 — Climate Action (e-waste / CO₂ reduction)</span>
+    <span class="sdg-badge c">SDG 17 — Partnerships for the Goals</span>
+  </div>
+
+  <div class="quote-block">
+    <p>"A government cannot buy its way to digital inclusion — it must build ecosystems. LinkCycle AI is exactly the kind of ecosystem enabler that makes Digital Pakistan a reality, not just a slogan."</p>
+    <cite>— Framing for Policy Advocacy</cite>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SECTION 11: RISK ══════════════════════ -->
+  <div id="risk" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">11</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Risk Mitigation</div>
+      <h2 class="section-title">Risk Mitigation & Contingency Planning</h2>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Risk Category</th>
+          <th>The Specific Threat</th>
+          <th>LinkCycle Mitigation Strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="risk-cat">Operational & Trust</td>
+          <td><strong>Data Breach:</strong> Corporate donor data is recovered from a distributed laptop, leading to a lawsuit and reputational damage.</td>
+          <td><strong>NIST 800-88 Compliance:</strong> Industry-standard software-based data wiping (Blancco / DBAN). A <strong>Certified Data Destruction Certificate</strong> is issued for every serial number received, creating an auditable legal record.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Supply Chain</td>
+          <td><strong>Supply Inconsistency:</strong> A major corporate partner pulls out, leaving us short of hardware to refurbish and distribute.</td>
+          <td><strong>Diversified Sourcing:</strong> A "Partnership Pipeline" across three sectors: Tech, Banking, and Telecom. A 3-month "Buffer Inventory" is maintained in our warehouse to ensure steady distribution continuity.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Technical</td>
+          <td><strong>Hardware Failure:</strong> "Retired" laptops break down shortly after distribution, creating frustration and new e-waste.</td>
+          <td><strong>QA & The Champion Model:</strong> Every device undergoes a 20-point stress test before distribution. Digital Champions handle basic repairs; a 6-month LinkCycle limited warranty backs every distributed device.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Social / Ethical</td>
+          <td><strong>Resale or Misuse:</strong> A recipient sells the "free" laptop for quick cash, undermining the social mission and corporate donor trust.</td>
+          <td><strong>Institutional Custodianship:</strong> Devices are primarily placed in Community Hubs (schools/libraries). For individual recipients, BIOS-level asset tracking and localized branding (stickers/engraving) substantially lower resale value. The 24-month ownership rule creates legal accountability.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Innovation Risk</td>
+          <td><strong>AI Obsolescence:</strong> The offline AI models become outdated, or hardware cannot run newer, more capable models.</td>
+          <td><strong>Modular Software Stack:</strong> The AI environment is containerized. "Update Packs" are pushed via USB or local mesh sync whenever a Hub's Digital Champion connects to our central update server — keeping models current without cloud dependency.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Financial</td>
+          <td><strong>Revenue Slump:</strong> Corporate ESG budgets are cut and disposal fees drop significantly.</td>
+          <td><strong>Triple-Stream Model:</strong> Revenue is diversified across B2B disposal fees, subsidized retail sales to middle-income buyers, and institutional maintenance contracts with government bodies — no single stream exceeds 50% of total revenue.</td>
+        </tr>
+        <tr>
+          <td class="risk-cat">Regulatory</td>
+          <td><strong>Policy Shift:</strong> Government changes import policies or IT asset regulations in a way that affects hardware supply.</td>
+          <td><strong>Policy Embeddedness:</strong> By operating as a PPP vehicle aligned with Digital Pakistan, NAVTTC, and environmental policy, LinkCycle becomes structurally difficult for any government to regulate against — it is delivering on stated government goals.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ REFERENCES ══════════════════════ -->
+  <div class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">✦</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Evidence Base</div>
+      <h2 class="section-title">Data Sources & References</h2>
+    </div>
+  </div>
+
+  <ul class="reference-list">
+    <li>UNITAR & ITU (2024). <em>The Global E-Waste Monitor 2024.</em> United Nations Institute for Training and Research / International Telecommunication Union. ewastemonitor.info</li>
+    <li>DataReportal / Kepios (2025–2026). <em>Digital 2026: Pakistan — Global Digital Overview.</em> We Are Social. datareportal.com/reports/digital-2026-pakistan</li>
+    <li>Pakistan Freelancers Association – PAFLA (2025). <em>AI Beyond Border Summit 2025 — Statement on Pakistan's Freelance Economy.</em> Arab News, September 2025.</li>
+    <li>Pakistan Bureau of Statistics (2024–25). <em>Labour Force Survey 2024–25 — Gig Economy Module.</em> Government of Pakistan.</li>
+    <li>Government of Pakistan (2025). <em>Federal Budget 2025–26 — Youth Unemployment & Skills Gap Analysis.</em> Ministry of Finance. Dawn.com</li>
+    <li>The Nation (2024). <em>Pakistan's Growing E-Waste Crisis: A Call for Action.</em> November 6, 2024. nation.com.pk</li>
+    <li>UNCTAD (2024). <em>Digital Economy Report 2024 — Circular Economy and Digital Inclusion.</em> United Nations Conference on Trade and Development.</li>
+    <li>World Bank (2025). <em>Connecting Youth to Digital Opportunities: KP Digital Jobs Programme.</em> World Bank Results Briefs, March 2025.</li>
+    <li>NIST (2014 / Rev. 2025). <em>Special Publication 800-88: Guidelines for Media Sanitization.</em> National Institute of Standards and Technology.</li>
+    <li>Circular Computing (2025–26). <em>Remanufacturing CO₂ Impact Data — BSI Kitemark Circular Process.</em> circularcomputing.com</li>
+    <li>Microsoft Research (2024). <em>Phi-3 Mini: A Highly Capable Language Model Deployable on Edge Devices.</em> Microsoft Corporation.</li>
+    <li>Afzal, Z. & Zeeshan, M. (2025). <em>The Rise of Freelancing in Pakistan: Economic Impact on Employment, Income, and Development.</em> FJAR Vol. 1.</li>
+    <li>Grand View Market Insights / Cognitive Market Research (2025). <em>Global Refurbished Computers & Laptops Market Report 2025–2033.</em></li>
+    <li>World Economic Forum (2025). <em>Circular Economy: How Developing Countries Can Thrive With Fewer New Products.</em> weforum.org</li>
+  </ul>
+
+  <hr class="section-divider">
+
+
+  <!-- ══════════════════════ SUMMARY ══════════════════════ -->
+  <div id="summary" class="section-header">
+    <div class="section-num-block">
+      <div class="section-num-big">✦</div>
+      <div class="section-num-line"></div>
+    </div>
+    <div>
+      <div class="section-tag">Executive Summary</div>
+      <h2 class="section-title">Five Questions, Five Answers</h2>
+    </div>
+  </div>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num green">1</div>
+      <div class="step-content">
+        <strong>What is the problem?</strong>
+        <span>Pakistan's youth are locked out of the digital economy by hardware poverty — over 139 million Pakistanis remain offline, 78% of school computer labs are non-functional, and 500,000 tonnes of corporate hardware is discarded as e-waste annually while millions of students have nothing to learn on.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">2</div>
+      <div class="step-content">
+        <strong>What is the solution?</strong>
+        <span>Collect, refurbish, and optimize premium corporate hardware into AI-ready workstations pre-loaded with offline AI tools, then distribute them with structured training and community hub support to students and freelancers — as a complete system, not just a device.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">3</div>
+      <div class="step-content">
+        <strong>How does it earn money?</strong>
+        <span>B2B corporate disposal fees (the supply side pays), subsidized device sales to middle-income buyers, and institutional government contracts — three revenue streams that cross-subsidize free distributions to the most vulnerable and ensure long-term self-sufficiency without grants.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">4</div>
+      <div class="step-content">
+        <strong>Who benefits?</strong>
+        <span>Students, freelancers, women in vocational training, and underserved urban youth — specifically those in the bottom 40% income bracket across Pakistan's Tier-2 and Tier-3 cities. Also corporations (CSR compliance, legal data security) and government (achieving digital inclusion targets without full budget allocation).</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num green">5</div>
+      <div class="step-content">
+        <strong>How will you measure impact?</strong>
+        <span>Devices distributed, income increase per beneficiary tracked at 3/6/12 months, kg of e-waste diverted, CO₂ emissions prevented, jobs created, percentage of recipients employed or freelancing within 90 days, and corporate partners signed — all tracked quarterly and published in an annual public impact report.</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="quote-block">
+    <p>LinkCycle AI proves that the most powerful social interventions are not the ones that cost the most — they are the ones that design the incentives correctly. When corporations, government, and communities all benefit from the same action, scale becomes inevitable.</p>
+    <cite>— LinkCycle AI · Strategic Positioning Statement</cite>
+  </div>
+
+</div><!-- /page -->
+
+
+<!-- ─── FOOTER ─── -->
+<div class="doc-footer">
+  <div>
+    <div class="doc-footer-left">Link<em>Cycle</em> AI</div>
+    <div class="doc-footer-links">
+      <span>SOCIAL ENTERPRISE PROPOSAL</span>
+      <span>PUBLIC ADMINISTRATION · 2025–2026</span>
+      <span>GUJRANWALA PILOT</span>
+      <span>CONFIDENTIAL DRAFT</span>
+    </div>
+  </div>
+  <div class="doc-footer-right">
+    SDG 4 · SDG 8 · SDG 9 · SDG 10 · SDG 12 · SDG 13 · SDG 17
+  </div>
+</div>
+
+</body>
+</html>
